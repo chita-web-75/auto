@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <title>Восток-авто Чита — Пригон автомобилей из Китая, Японии и Кореи под заказ</title>
+  <meta name="description" content="Бесплатно подбираем проверенные варианты под ваш бюджет, делаем видеоосмотр перед покупкой и оформляем таможню сразу на вас. Чита, ул. Красноармейская, 75/2." />
+  <style>
+    :root {
+      --bg: #0b101b;
+      --bg-alt: #0f1624;
+      --card: #162033;
+      --card-2: #1b273e;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-light: rgba(255, 255, 255, 0.16);
+      --text: #f3f6fc;
+      --muted: #9aa6be;
+      --accent: #e53935;
+      --accent-h: #f04743;
+      --green: #10b981;
+      --gold: #f59e0b;
+      --r: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      scroll-padding-top: 120px;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+    .wrap { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+
+    /* Шапка с аккуратной сеткой */
+    header {
+      position: sticky; top: 0; z-index: 90;
+      background: rgba(11, 16, 27, 0.95);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px 0 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .logo {
+      width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--accent), #991b1b);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px; color: #fff;
+    }
+    .brand-info strong {
+      display: block; font-size: 15px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .brand-info span {
+      display: block; font-size: 11px; color: var(--muted);
+    }
+
+    /* Аккуратная капсула звонка в правом верхнем углу */
+    .call-pill {
+      display: flex; flex-direction: column; align-items: flex-end;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-light);
+      padding: 6px 11px; border-radius: 12px;
+      flex-shrink: 0;
+    }
+    .call-pill-num {
+      font-size: 13px; font-weight: 700; color: #fff; white-space: nowrap;
+    }
+    .call-pill-sub {
+      font-size: 10.5px; color: var(--muted); white-space: nowrap; margin-top: 1px;
+    }
+    .call-pill-sub b { color: var(--green); font-weight: 600; }
+
+    .address-bar {
+      font-size: 11.5px; color: var(--muted);
+      padding: 0 0 10px;
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    .nav-links-desktop { display: none; gap: 22px; font-size: 14px; color: var(--muted); }
+    .nav-links-desktop a:hover { color: #fff; }
+
+    /* Разделы под логотипом в две ровные строки без обрезания слов */
+    .subnav-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 0 16px 12px;
+    }
+    .subnav-grid a {
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      font-size: 12px; font-weight: 600; color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 7px 6px; border-radius: 9px;
+      white-space: nowrap;
+    }
+    .subnav-grid a:active { background: rgba(229, 57, 53, 0.2); border-color: var(--accent); }
+
+    @media (min-width: 960px) {
+      .nav-links-desktop { display: flex; }
+      .subnav-grid, .address-bar { display: none; }
+      .brand-info strong { font-size: 16px; }
+      .call-pill-num { font-size: 15px; }
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 20px; border-radius: 11px; font-weight: 600; font-size: 14.5px;
+      border: 1px solid transparent; cursor: pointer; transition: 0.2s; text-align: center;
+    }
+    .btn-red { background: linear-gradient(135deg, var(--accent), #c62828); color: #fff; }
+    .btn-red:hover { background: var(--accent-h); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.05); border-color: var(--border-light); color: #fff; }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 9px 14px; font-size: 13px; border-radius: 9px; }
+
+    /* Hero */
+    .hero {
+      padding: 26px 0 40px;
+      background: radial-gradient(circle at 85% 15%, rgba(229, 57, 53, 0.16), transparent 48%);
+      border-bottom: 1px solid var(--border);
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .pill {
+      font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-light);
+    }
+    .pill-gold { color: var(--gold); border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.08); }
+    h1 {
+      font-size: clamp(25px, 6.5vw, 44px); font-weight: 800; line-height: 1.15;
+      margin-bottom: 14px; letter-spacing: -0.3px;
+    }
+    h1 span { color: var(--accent); }
+    .hero-desc { font-size: 15px; color: var(--muted); margin-bottom: 22px; max-width: 600px; }
+    .hero-btns { display: flex; flex-direction: column; gap: 10px; margin-bottom: 26px; }
+    @media (min-width: 560px) { .hero-btns { flex-direction: row; } }
+
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      padding-top: 20px; border-top: 1px solid var(--border);
+    }
+    .stat strong { display: block; font-size: clamp(16px, 4vw, 22px); font-weight: 800; color: #fff; }
+    .stat span { display: block; font-size: 11px; color: var(--muted); line-height: 1.3; margin-top: 2px; }
+
+    /* Секции и сетки */
+    section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+    .alt { background: var(--bg-alt); }
+    .sec-tag { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; display: block; }
+    h2 { font-size: clamp(22px, 5.5vw, 32px); font-weight: 800; line-height: 1.2; margin-bottom: 10px; }
+    .sec-lead { font-size: 14.5px; color: var(--muted); margin-bottom: 24px; max-width: 680px; }
+
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--r);
+      padding: 20px; display: flex; flex-direction: column;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 12px; }
+    .badge-soft { background: rgba(16, 185, 129, 0.12); color: var(--green); padding: 3px 8px; border-radius: 6px; font-weight: 600; }
+    .card h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .card-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .price-box { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); }
+    .price-main { font-size: 21px; font-weight: 800; color: #fff; }
+    .price-old { font-size: 12.5px; color: var(--muted); text-decoration: line-through; margin-left: 6px; }
+    .price-win { font-size: 12px; color: var(--green); font-weight: 600; margin: 4px 0 12px; }
+
+    /* Фильтры каталога */
+    .filter-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 20px; }
+    .f-btn {
+      padding: 8px 6px; border-radius: 10px; font-size: 12px; font-weight: 600;
+      background: var(--card); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+      text-align: center;
+    }
+    .f-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* Калькулятор */
+    .calc-wrap {
+      display: grid; grid-template-columns: 1fr; gap: 24px;
+      background: var(--card); border: 1px solid var(--border-light); border-radius: var(--r); padding: 20px;
+    }
+    @media (min-width: 860px) { .calc-wrap { grid-template-columns: 1.1fr 0.9fr; padding: 28px; } }
+
+    .ctrl-label { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+    .seg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 16px; }
+    .seg-grid.col-3 { grid-template-columns: repeat(3, 1fr); }
+    .seg-btn {
+      padding: 10px 6px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+      background: var(--bg-alt); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+    }
+    .seg-btn.active { background: rgba(229, 57, 53, 0.16); border-color: var(--accent); color: #fff; }
+
+    .inp {
+      width: 100%; padding: 12px; border-radius: 10px; background: var(--bg-alt);
+      border: 1px solid var(--border-light); color: #fff; font-size: 16px; margin-bottom: 10px;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); margin: 6px 0 16px; }
+
+    .smeta { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .smeta-row { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+    .smeta-row span:first-child { color: var(--muted); }
+    .smeta-row strong { text-align: right; white-space: nowrap; }
+    .smeta-total { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-light); }
+    .smeta-total .big { font-size: 26px; font-weight: 800; color: var(--accent); display: block; }
+
+    /* Этапы и FAQ */
+    .step-item { display: flex; gap: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+    .step-num {
+      width: 32px; height: 32px; border-radius: 9px; background: rgba(229, 57, 53, 0.16);
+      color: var(--accent); font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    details { background: var(--card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; padding: 15px 16px; }
+    summary { font-weight: 600; font-size: 14.5px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+    summary::after { content: "+"; color: var(--accent); font-size: 18px; font-weight: 700; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+
+    /* Виджет чата */
+    .chat-fab {
+      position: fixed; right: 16px; bottom: 16px; z-index: 95;
+      width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: #fff;
+      border: none; font-size: 22px; box-shadow: 0 8px 24px rgba(229, 57, 53, 0.4); cursor: pointer;
+    }
+    .chat-box {
+      position: fixed; right: 16px; bottom: 78px; z-index: 96;
+      width: calc(100vw - 32px); max-width: 340px;
+      background: var(--card); border: 1px solid var(--border-light); border-radius: 16px;
+      padding: 16px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6); display: none;
+    }
+    .chat-box.open { display: block; }
+    .chat-msgs { max-height: 180px; overflow-y: auto; font-size: 13px; margin: 10px 0; display: grid; gap: 8px; }
+    .msg-bot { background: var(--bg-alt); padding: 9px 12px; border-radius: 10px; color: var(--text); }
+    .msg-user { background: var(--accent); padding: 9px 12px; border-radius: 10px; color: #fff; justify-self: end; }
+    .quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip { font-size: 11px; padding: 5px 9px; border-radius: 8px; background: var(--bg-alt); border: 1px solid var(--border-light); color: var(--muted); cursor: pointer; }
+
+    footer { padding: 28px 0 84px; font-size: 12px; color: var(--muted); text-align: center; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <div class="nav-top">
+        <a href="#" class="brand">
+          <div class="logo">ВА</div>
+          <div class="brand-info">
+            <strong>Восток-авто</strong>
+            <span>Пригон авто в Читу</span>
+          </div>
+        </a>
+
+        <nav class="nav-links-desktop">
+          <a href="#catalog">Авто и цены</a>
+          <a href="#calculator">Калькулятор</a>
+          <a href="#steps">Этапы</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#faq">Вопросы</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+
+        <a href="tel:+79243723777" class="call-pill">
+          <span class="call-pill-num">+7 (924) 372-37-77</span>
+          <span class="call-pill-sub"><b>● Открыто</b> · 09:00–21:00</span>
+        </a>
+      </div>
+
+      <div class="address-bar">
+        <span>📍 г. Чита, ул. Красноармейская, 75/2</span>
+      </div>
+    </div>
+
+    <nav class="subnav-grid">
+      <a href="#catalog">Авто и цены</a>
+      <a href="#calculator">Калькулятор</a>
+      <a href="#steps">Как работаем</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="wrap">
+      <div class="badges">
+        <span class="pill">Работаем напрямую без посредников</span>
+        <span class="pill pill-gold">★ 5.0 в 2ГИС · Чита</span>
+      </div>
+      <h1>Привезём автомобиль из <span>Китая, Японии или Кореи</span> в Читу с выгодой до 40%</h1>
+      <p class="hero-desc">
+        Бесплатно подбираем проверенные варианты под ваш бюджет, делаем видеоосмотр перед покупкой и оформляем таможню сразу на вас. Вы сами оплачиваете инвойс через банк — прозрачно и без скрытых наценок.
+      </p>
+      <div class="hero-btns">
+        <a href="#catalog" class="btn btn-red">Смотреть авто и цены</a>
+        <a href="#calculator" class="btn btn-ghost">Рассчитать под свой бюджет</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>0 ₽</strong><span>поиск и расчёт сметы</span></div>
+        <div class="stat"><strong>от 14 дн.</strong><span>доставка в Читу</span></div>
+        <div class="stat"><strong>1-й вл.</strong><span>ЭПТС сразу на вас</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="alt">
+    <div class="wrap">
+      <span class="sec-tag">Прямая логистика</span>
+      <h2>Откуда привозим автомобили</h2>
+      <p class="sec-lead">Фиксированная комиссия 45 000 ₽: все расходы по инвойсу, пошлине и доставке прописаны в договоре заранее.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-top"><strong>🇨🇳 Китай · МАПП Забайкальск</strong><span class="badge-soft">14–20 дней</span></div>
+          <p class="card-sub">Новые и с пробегом · самая быстрая доставка напрямую до Читы.</p>
+        </div>
+        <div class="card">
+          <div class="card-top"><strong>🇯🇵 Япония · USS, TAA, JU</strong><span class="badge-soft">3–4 недели</span></div>
+          <p class="card-sub">Строгий аукционный лист · честная оценка кузова и пробега.</p>
+        </div>
+        <div class="card">
+          <div class="card-top"><strong>🇰🇷 Южная Корея · Encar</strong><span class="badge-soft">3–4 недели</span></div>
+          <p class="card-sub">Прозрачная страховая история · замер ЛКП толщиномером на видео.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog">
+    <div class="wrap">
+      <span class="sec-tag">Примеры привоза под ключ</span>
+      <h2>Популярные модели для заказа в Читу</h2>
+      <p class="sec-lead">Нажмите «Рассчитать эту модель», чтобы подставить параметры в калькулятор ниже.</p>
+
+      <div class="filter-row">
+        <button class="f-btn active" onclick="filterCars('all', this)">Все</button>
+        <button class="f-btn" onclick="filterCars('cn', this)">🇨🇳 Китай</button>
+        <button class="f-btn" onclick="filterCars('jp', this)">🇯🇵 Япония</button>
+        <button class="f-btn" onclick="filterCars('kr', this)">🇰🇷 Корея</button>
+      </div>
+
+      <div class="grid-3" id="carsList">
+        <div class="card" data-c="cn">
+          <div class="card-top"><span class="badge-soft">Льготный утиль</span><span>🇨🇳 Китай</span></div>
+          <h3>Geely Coolray 1.5T</h3>
+          <p class="card-sub">2022–2023 г. · Робот, богатая комплектация, панорама, камеры 360°</p>
+          <div class="price-box">
+            <span class="price-main">от 1 395 000 ₽</span><span class="price-old">2 050 000 ₽</span>
+            <div class="price-win">Выгода около 650 000 ₽</div>
+            <button class="btn btn-ghost btn-block btn-sm" onclick="presetCalc('cn', 1500, 980000)">Рассчитать эту модель</button>
+          </div>
+        </div>
+
+        <div class="card" data-c="cn">
+          <div class="card-top"><span class="badge-soft">6–7 мест</span><span>🇨🇳 Китай</span></div>
+          <h3>Wuling Victory 1.5T</h3>
+          <p class="card-sub">2022–2023 г. · 147 л.с. (до 160 л.с.), вариатор, капитанские кресла</p>
+          <div class="price-box">
+            <span class="price-main">от 1 370 000 ₽</span><span class="price-old">1 890 000 ₽</span>
+            <div class="price-win">Льготный утильсбор 5 200 ₽</div>
+            <button class="btn btn-ghost btn-block btn-sm" onclick="presetCalc('cn', 1500, 955000)">Рассчитать эту модель</button>
+          </div>
+        </div>
+
+        <div class="card" data-c="jp">
+          <div class="card-top"><span class="badge-soft">4–4.5 балла</span><span>🇯🇵 Япония</span></div>
+          <h3>Toyota Corolla Fielder / Yaris Cross</h3>
+          <p class="card-sub">2021–2023 г. · 1.5 л бензин или гибрид, честный аукционный пробег</p>
+          <div class="price-box">
+            <span class="price-main">от 1 193 000 ₽</span><span class="price-old">1 620 000 ₽</span>
+            <div class="price-win">Расход от 4.2 л / 100 км</div>
+            <button class="btn btn-ghost btn-block btn-sm" onclick="presetCalc('jp', 1500, 740000)">Рассчитать эту модель</button>
+          </div>
+        </div>
+
+        <div class="card" data-c="jp">
+          <div class="card-top"><span class="badge-soft">Практичный хит</span><span>🇯🇵 Япония</span></div>
+          <h3>Honda Freed / Vezel / Stepwgn</h3>
+          <p class="card-sub">2021–2023 г. · 1.5 л бензин / e:HEV, доставка автовозом из Владивостока</p>
+          <div class="price-box">
+            <span class="price-main">от 1 490 000 ₽</span><span class="price-old">2 050 000 ₽</span>
+            <div class="price-win">Выгода до 560 000 ₽ к рынку</div>
+            <button class="btn btn-ghost btn-block btn-sm" onclick="presetCalc('jp', 1500, 1035000)">Рассчитать эту модель</button>
+          </div>
+        </div>
+
+        <div class="card" data-c="kr">
+          <div class="card-top"><span class="badge-soft">Левый руль · Encar</span><span>🇰🇷 Корея</span></div>
+          <h3>Kia Seltos / K3 / Avante</h3>
+          <p class="card-sub">2021–2023 г. · 1.6 л, тёплые опции, проверка страховой базы Кореи</p>
+          <div class="price-box">
+            <span class="price-main">от 1 559 000 ₽</span><span class="price-old">2 250 000 ₽</span>
+            <div class="price-win">Выгода около 690 000 ₽</div>
+            <button class="btn btn-ghost btn-block btn-sm" onclick="presetCalc('kr', 1600, 1020000)">Рассчитать эту модель</button>
+          </div>
+        </div>
+
+        <div class="card" data-c="kr">
+          <div class="card-top"><span class="badge-soft">Бизнес и кроссоверы</span><span>🇰🇷 Корея</span></div>
+          <h3>Hyundai Santa Fe / Palisade / BMW</h3>
+          <p class="card-sub">2021–2023 г. · Дизель 2.2 / Бензин, родной окрас, топ-комплектации</p>
+          <div class="price-box">
+            <span class="price-main">от 2 592 000 ₽</span><span class="price-old">3 650 000 ₽</span>
+            <div class="price-win">Выгода свыше 1 000 000 ₽</div>
+            <button class="btn btn-ghost btn-block btn-sm" onclick="presetCalc('kr', 2200, 1750000)">Рассчитать эту модель</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculator" class="alt">
+    <div class="wrap">
+      <span class="sec-tag">Прозрачная смета</span>
+      <h2>Онлайн-калькулятор стоимости под ключ</h2>
+      <p class="sec-lead">Настройте страну вывоза, объём двигателя и цену авто за рубежом.</p>
+
+      <div class="calc-wrap">
+        <div>
+          <span class="ctrl-label">Направление и маршрут доставки</span>
+          <div class="seg-grid col-3" id="cCountry">
+            <button type="button" class="seg-btn active" data-val="cn" onclick="setSeg('cCountry', this)">🇨🇳 Китай</button>
+            <button type="button" class="seg-btn" data-val="jp" onclick="setSeg('cCountry', this)">🇯🇵 Япония</button>
+            <button type="button" class="seg-btn" data-val="kr" onclick="setSeg('cCountry', this)">🇰🇷 Корея</button>
+          </div>
+
+          <span class="ctrl-label">Объём и тип двигателя</span>
+          <div class="seg-grid" id="cEngine">
+            <button type="button" class="seg-btn active" data-val="1500" onclick="setSeg('cEngine', this)">До 1.5 л</button>
+            <button type="button" class="seg-btn" data-val="1600" onclick="setSeg('cEngine', this)">1.6 – 2.0 л</button>
+            <button type="button" class="seg-btn" data-val="2200" onclick="setSeg('cEngine', this)">2.0 – 2.5 л</button>
+            <button type="button" class="seg-btn" data-val="1400" onclick="setSeg('cEngine', this)">Гибрид / Электро</button>
+          </div>
+
+          <label class="ctrl-label" for="priceInput">Стоимость авто за рубежом (инвойс, ₽)</label>
+          <input type="number" id="priceInput" class="inp" value="980000" min="500000" max="6000000" step="10000" oninput="syncRange(this.value)" />
+          <input type="range" id="priceRange" value="980000" min="650000" max="5500000" step="10000" oninput="syncInput(this.value)" />
+        </div>
+
+        <div class="smeta">
+          <div class="smeta-row"><span>Инвойс продавцу (в банке):</span><strong id="outBase">980 000 ₽</strong></div>
+          <div class="smeta-row"><span>Таможенная пошлина ФТС:</span><strong id="outDuty">254 800 ₽</strong></div>
+          <div class="smeta-row"><span>Утильсбор (льготный до 160 л.с.):</span><strong>5 200 ₽</strong></div>
+          <div class="smeta-row"><span>Доставка до Читы:</span><strong id="outDelivery">45 000 ₽</strong></div>
+          <div class="smeta-row"><span>Брокер, СБКТС и ЭПТС:</span><strong>65 000 ₽</strong></div>
+          <div class="smeta-row"><span>Комиссия «Восток-авто»:</span><strong>45 000 ₽</strong></div>
+          <div class="smeta-total">
+            <span style="font-size:13px;color:var(--muted)">Ориентир под ключ в Чите:</span>
+            <span class="big" id="outTotal">1 395 000 ₽</span>
+            <div style="font-size:12.5px;color:var(--green);margin-top:4px" id="outSave">Дешевле рынка в среднем на 488 250 ₽</div>
+          </div>
+          <a href="#contacts" class="btn btn-red btn-block" style="margin-top:16px">Подобрать живые авто в бюджет</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="steps">
+    <div class="wrap">
+      <span class="sec-tag">Честные правила сделки</span>
+      <h2>Как проходит заказ — 5 этапов</h2>
+      <div class="step-item"><div class="step-num">1</div><div><strong>Заявка и бесплатная подборка (за 2 часа)</strong><p style="font-size:13.5px;color:var(--muted)">Присылаем 3–5 актуальных вариантов с аукционов и площадок с финальной ценой.</p></div></div>
+      <div class="step-item"><div class="step-num">2</div><div><strong>Проверка истории и видеоосмотр (1–2 дня)</strong><p style="font-size:13.5px;color:var(--muted)">Переводим аукционный лист, проверяем базы и снимаем видео с замером кузова толщиномером.</p></div></div>
+      <div class="step-item"><div class="step-num">3</div><div><strong>Выкуп лота и оплата инвойса официально</strong><p style="font-size:13.5px;color:var(--muted)">Оплачиваете счёт экспортёру лично через банк по официальному договору.</p></div></div>
+      <div class="step-item"><div class="step-num">4</div><div><strong>Таможня, лаборатория СБКТС и ЭПТС</strong><p style="font-size:13.5px;color:var(--muted)">Проходим таможенную очистку в Забайкальске или Владивостоке сразу на ваше имя.</p></div></div>
+      <div class="step-item"><div class="step-num">5</div><div><strong>Выдача ключей и документов в Чите</strong><p style="font-size:13.5px;color:var(--muted)">Передаём готовый к постановке на учёт автомобиль в нашем офисе.</p></div></div>
+    </div>
+  </section>
+
+  <section id="reviews" class="alt">
+    <div class="wrap">
+      <span class="sec-tag">Нам доверяют земляки</span>
+      <h2>Отзывы клиентов из Читы (★ 5.0 в 2ГИС)</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div style="color:var(--gold);margin-bottom:8px">★★★★★</div>
+          <p class="card-sub">«Заказывал кроссовер из Китая через Забайкальск. Сам оплатил инвойс в банке, растаможили сразу на меня. Сэкономил больше полумиллиона к ценам на дроме».</p>
+          <strong>Алексей К. · Geely Coolray</strong>
+        </div>
+        <div class="card">
+          <div style="color:var(--gold);margin-bottom:8px">★★★★★</div>
+          <p class="card-sub">«Перед покупкой в Корее прислали длинное видео: пробили каждый элемент толщиномером, показали днище. Забрал машину в Чите ровно в оговорённую сумму».</p>
+          <strong>Дмитрий В. · Kia Seltos</strong>
+        </div>
+        <div class="card">
+          <div style="color:var(--gold);margin-bottom:8px">★★★★★</div>
+          <p class="card-sub">«Заехал в офис на Красноармейской — всё наглядно показали. Выиграли лот с японского аукциона с оценкой 4.5 балла, состояние нового авто».</p>
+          <strong>Сергей М. · Honda Freed</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Ответы на частые вопросы</h2>
+      <details>
+        <summary>Какие машины проходят под льготный утильсбор (3 400 / 5 200 ₽)?</summary>
+        <p>Для физических лиц при ввозе авто с двигателем до 160 л.с. для личного пользования (без перепродажи 12 месяцев) действует льготный утильсбор: 3 400 ₽ до 3 лет и 5 200 ₽ старше 3 лет.</p>
+      </details>
+      <details>
+        <summary>Через какие банки сейчас оплачивается инвойс за границу?</summary>
+        <p>Платежи в Китай, Японию и Корею штатно проходят через проверенные российские банки. Мы готовим реквизиты и подсказываем отделение в Чите с лучшим курсом.</p>
+      </details>
+      <details>
+        <summary>Может ли итоговая цена вырасти пока машина в пути?</summary>
+        <p>Логистика, услуги брокера, лаборатории и комиссия 45 000 ₽ фиксируются в договоре. Небольшое изменение возможно только из-за курса валют ЦБ в день уплаты пошлины.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="contacts" class="alt">
+    <div class="wrap">
+      <span class="sec-tag">Свяжитесь с нами</span>
+      <h2>Офис в Чите и бесплатный расчёт</h2>
+      <p class="sec-lead">г. Чита, ул. Красноармейская, 75/2, 1 этаж · Ежедневно 09:00–21:00</p>
+      <div class="card" style="max-width:520px">
+        <form onsubmit="event.preventDefault();alert('Заявка отправлена! Менеджер «Восток-авто» в Чите свяжется с вами в ближайшее время.')">
+          <label class="ctrl-label">Ваше имя</label>
+          <input type="text" class="inp" placeholder="Иван" required />
+          <label class="ctrl-label">Телефон (Звонок / Telegram / WhatsApp)</label>
+          <input type="tel" class="inp" placeholder="+7 (924) 000-00-00" required />
+          <label class="ctrl-label">Какой авто или бюджет рассматриваете?</label>
+          <input type="text" class="inp" placeholder="Например: кроссовер до 1.6 млн ₽" />
+          <button type="submit" class="btn btn-red btn-block">Получить варианты авто</button>
+        </form>
+        <div style="display:flex;gap:10px;margin-top:14px">
+          <a href="tel:+79243723777" class="btn btn-ghost btn-block btn-sm">Позвонить</a>
+          <a href="https://2gis.ru/chita/search/%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B0%D1%80%D0%BC%D0%B5%D0%B9%D1%81%D0%BA%D0%B0%D1%8F%2C%2075%2F2" target="_blank" class="btn btn-ghost btn-block btn-sm">2ГИС Маршрут</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 «Восток-авто» Чита · ул. Красноармейская, 75/2 · +7 (924) 372-37-77</p>
+      <p style="margin-top:6px">Информация и расчёты носят справочный характер и не являются публичной офертой (ст. 437 ГК РФ).</p>
+    </div>
+  </footer>
+
+  <button type="button" class="chat-fab" aria-label="Чат" onclick="document.getElementById('chatBox').classList.toggle('open')">💬</button>
+  <div class="chat-box" id="chatBox">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:8px">
+      <strong style="font-size:13.5px">Консультант «Восток-авто»</strong>
+      <button type="button" style="background:none;border:none;color:#fff;font-size:16px;cursor:pointer" onclick="document.getElementById('chatBox').classList.remove('open')">✕</button>
+    </div>
+    <div class="chat-msgs" id="chatMsgs">
+      <div class="msg-bot">Здравствуйте! Подскажу по ценам, оплате инвойса, льготному утильсбору до 160 л.с. и срокам доставки в Читу.</div>
+    </div>
+    <div class="quick-chips">
+      <button type="button" class="chip" onclick="askBot('Утильсбор')">Утильсбор</button>
+      <button type="button" class="chip" onclick="askBot('Оплата инвойса')">Инвойс</button>
+      <button type="button" class="chip" onclick="askBot('Сроки до Читы')">Сроки</button>
+      <button type="button" class="chip" onclick="askBot('Адрес офиса')">Адрес</button>
+    </div>
+    <form style="display:flex;gap:6px" onsubmit="event.preventDefault();const i=document.getElementById('chatInp');if(i.value.trim()){askBot(i.value);i.value='';}">
+      <input id="chatInp" class="inp" style="margin:0;padding:8px 10px;font-size:13px" placeholder="Ваш вопрос..." />
+      <button type="submit" class="btn btn-red btn-sm">➤</button>
+    </form>
+  </div>
+
+  <script>
+    function filterCars(c, btn) {
+      document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#carsList .card').forEach(card => {
+        card.style.display = (c === 'all' || card.dataset.c === c) ? 'flex' : 'none';
+      });
+    }
+
+    function setSeg(groupId, btn) {
+      document.querySelectorAll('#' + groupId + ' .seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      recalc();
+    }
+
+    function syncRange(val) {
+      document.getElementById('priceRange').value = val;
+      recalc();
+    }
+    function syncInput(val) {
+      document.getElementById('priceInput').value = val;
+      recalc();
+    }
+
+    function presetCalc(country, engine, price) {
+      document.querySelectorAll('#cCountry .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === country));
+      document.querySelectorAll('#cEngine .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === String(engine)));
+      document.getElementById('priceInput').value = price;
+      document.getElementById('priceRange').value = price;
+      recalc();
+      document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function recalc() {
+      const country = document.querySelector('#cCountry .seg-btn.active').dataset.val;
+      const engine = Number(document.querySelector('#cEngine .seg-btn.active').dataset.val);
+      const base = Math.max(0, Number(document.getElementById('priceInput').value) || 0);
+
+      const dutyMap = { 1400: 210000, 1500: 254800, 1600: 365000, 2200: 640000 };
+      const delivMap = { cn: 45000, jp: 95000, kr: 105000 };
+
+      const duty = dutyMap[engine] || 254800;
+      const deliv = delivMap[country] || 45000;
+      const fixed = 5200 + 65000 + 45000;
+      const total = base + duty + deliv + fixed;
+      const save = Math.round(total * 0.35);
+
+      const fmt = n => n.toLocaleString('ru-RU') + ' ₽';
+      document.getElementById('outBase').textContent = fmt(base);
+      document.getElementById('outDuty').textContent = fmt(duty);
+      document.getElementById('outDelivery').textContent = fmt(deliv);
+      document.getElementById('outTotal').textContent = fmt(total);
+      document.getElementById('outSave').textContent = 'Дешевле рынка в среднем на ' + fmt(save);
+    }
+    recalc();
+
+    function askBot(q) {
+      const box = document.getElementById('chatMsgs');
+      box.innerHTML += '<div class="msg-user">' + q + '</div>';
+      let ans = 'Оставьте номер телефона в форме выше — менеджер в Чите подробно ответит через 5 минут!';
+      if (q.includes('Утиль')) ans = 'Льготный утильсбор (3 400 / 5 200 ₽) действует для авто до 160 л.с. при оформлении на физлицо для личного пользования.';
+      if (q.includes('Инвойс')) ans = 'Инвойс оплачивается вами лично в российском банке напрямую поставщику — без скрытых комиссий посредников.';
+      if (q.includes('Срок')) ans = 'Из Китая через Забайкальск везём за 14–20 дней. Из Японии и Кореи через Владивосток — за 3–4 недели.';
+      if (q.includes('Адрес')) ans = 'Ждём вас в офисе: г. Чита, ул. Красноармейская, 75/2, 1 этаж (ежедневно 09:00–21:00).';
+      setTimeout(() => {
+        box.innerHTML += '<div class="msg-bot">' + ans + '</div>';
+        box.scrollTop = box.scrollHeight;
+      }, 250);
+    }
+  </script>
+</body>
+</html>
